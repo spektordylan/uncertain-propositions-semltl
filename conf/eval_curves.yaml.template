@@ -1,6 +1,6 @@
 defaults:
   - env: zone_env_nm
-  - alg: struct_ltl
+  - alg: sem_ltl
   - experiment: ${env}/${alg}
   - task_set: finite
   - formulas: ${env}/${task_set}

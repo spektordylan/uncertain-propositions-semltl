@@ -5,7 +5,7 @@ defaults:
 
 type: eval # eval or training
 algorithms:
-  - struct_ltl
+  - sem_ltl
 runs:
   - main
 

@@ -54,12 +54,7 @@ class EvaluationCase:
 
 
 EVALUATION_CASES = (
-    EvaluationCase(alg="struct_ltl", expected_success_rate=0.95),
-    EvaluationCase(alg="deep_ltl", expected_success_rate=0.92),
-    EvaluationCase(alg="genz_ltl", expected_success_rate=1.0),
     EvaluationCase(alg="sem_ltl", expected_success_rate=0.83),
-    EvaluationCase(alg="gcrl_ltl", expected_success_rate=0.93),
-    EvaluationCase(alg="ltl2action", expected_success_rate=0.43),
 )
 
 

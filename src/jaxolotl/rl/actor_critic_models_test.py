@@ -9,14 +9,9 @@ from scripts.train import build_model
 
 def test_representative_experiment_models_can_be_constructed():
     configurations = (
-        ("deep_ltl", "letter_world"),
-        ("deep_ltl", "zone_env"),
-        ("struct_ltl", "zone_env"),
-        ("gcn_ltl", "warehouse"),
-        ("tokenized_ltl", "warehouse"),
-        ("ltl2action", "letter_world"),
-        ("genz_ltl", "zone_env"),
-        ("genz_ltl_flat", "warehouse"),
+        ("sem_ltl", "letter_world"),
+        ("sem_ltl", "zone_env"),
+        ("sem_ltl", "warehouse"),
     )
     config_dir = Path(__file__).parents[3] / "conf"
 

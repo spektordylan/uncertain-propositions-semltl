@@ -8,7 +8,6 @@ from jaxolotl.environments.warehouse_env.warehouse_env import WarehouseEnv
 from jaxolotl.ltl.automata import LDBA, ltl2ldba
 from jaxolotl.ltl.logic import Assignment
 from jaxolotl.ltl.logic.utils import synthesize_formula
-from jaxolotl.ltl.reach_avoid import EPSILON, path_search
 
 
 class Color(enum.Enum):
@@ -94,7 +93,6 @@ if __name__ == "__main__":
     # for i, a in enumerate(assignments):
     #     print(f"Assignment {i}: {a}")
     props = WarehouseEnv.propositions
-    print_paths = False
 
     ldba = construct_ldba(
         f, propositions=set(props), assignments=assignments, prune=True
@@ -110,23 +108,3 @@ if __name__ == "__main__":
     draw_ldba(
         ldba, fmt="png", graph_label=True, assignments=assignments, self_loops=True
     )
-
-    if print_paths:
-        paths = path_search.compute_sequences(ldba)
-        for state in range(ldba.num_states):
-            print(f"State {state}:")
-            for path in paths[state]:  # type: ignore
-                path_str = []
-                for reach, avoid in path:
-                    if reach == EPSILON:
-                        reach_graph = "ε"
-                    else:
-                        reach_graph = synthesize_formula(
-                            reach, tuple(assignments), props
-                        )
-                    avoid_graph = synthesize_formula(avoid, tuple(assignments), props)
-                    path_str.append(f"[{reach_graph}, {avoid_graph}]")
-                print(" -> ".join(path_str))
-                for reach, avoid in path:
-                    print((reach, avoid))
-        print()

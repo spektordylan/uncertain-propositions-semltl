@@ -3,11 +3,11 @@ from jaxolotl.alg.curriculum import (
     MultiRandomStage,
     RandomCurriculumStage,
 )
-from jaxolotl.alg.ltl2action.curriculum.simple_samplers import (
+from jaxolotl.alg.sem_ltl.curriculum.formula_cache import FormulaCache
+from jaxolotl.alg.sem_ltl.curriculum.samplers import BooleanReachStayFormulaSampler
+from jaxolotl.alg.sem_ltl.curriculum.simple_samplers import (
     BooleanReachAvoidFormulaSampler,
 )
-from jaxolotl.alg.sem_ltl.curriculum.samplers import BooleanReachStayFormulaSampler
-from jaxolotl.alg.struct_ltl.curriculum.formula_cache import FormulaCache
 from jaxolotl.environments.environment import Environment
 from jaxolotl.environments.warehouse_env.warehouse_env import WarehouseEnv
 

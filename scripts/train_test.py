@@ -7,9 +7,9 @@ from hydra import compose, initialize_config_dir
 @pytest.mark.parametrize(
     ("env", "alg", "expected_save_freq"),
     (
-        ("conveyor_world", "deep_ltl", 1e5),
-        ("letter_world", "struct_ltl", 5e5),
-        ("zone_env", "struct_ltl", 5e5),
+        ("conveyor_world", "sem_ltl", 1e5),
+        ("letter_world", "sem_ltl", 5e5),
+        ("zone_env", "sem_ltl", 5e5),
     ),
 )
 def test_experiment_overrides_default_save_freq(env, alg, expected_save_freq):

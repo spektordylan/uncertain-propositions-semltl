@@ -23,7 +23,6 @@ from jaxolotl.environments.wrappers.vectorize_wrapper import VectorizeWrapper
 from jaxolotl.eqx_utils.utils import compute_num_params
 from jaxolotl.eval.utils import (
     load_batched_actor_critic,
-    load_batched_gcvf,
     load_latest_checkpoint_models,
     make_eval_fn,
 )
@@ -47,12 +46,10 @@ METRIC_LABELS = {
 @hydra.main(version_base="1.3", config_path="../../conf", config_name="eval")
 def main(cfg: DictConfig):
     # build environment
-    discretize = cfg.alg.name == "gcrl_ltl"
     env_params = cfg.get("env_params", {})
     env, env_params = jaxolotl.make(
         cfg.env.name,
         reset_source=cfg.env.get("reset_source", "test"),
-        discretize=discretize,
         **env_params,
     )
     env = TimeLimitWrapper(env)
@@ -61,13 +58,8 @@ def main(cfg: DictConfig):
 
     # preprocess formulas
     logger.info("Preprocessing formulas...")
-    # LTL2Action's closures need the finite flag: G-bearing formulas have no
-    # literal True state and only accept under truncated semantics.
-    preprocess_kwargs = (
-        {"finite": cfg.eval.finite} if cfg.alg.name == "ltl2action" else {}
-    )
     formulas: PyTree = hydra.utils.call(
-        cfg.alg.preprocess_formulas, cfg.formulas, env, **preprocess_kwargs
+        cfg.alg.preprocess_formulas, cfg.formulas, env
     )
 
     # load models
@@ -83,17 +75,7 @@ def main(cfg: DictConfig):
         logger.info("Loaded checkpoint at step %s.", checkpoint_step)
     num_models = len(seeds)
 
-    if cfg.alg.name == "gcrl_ltl":
-        gcvf, gcvf_seeds = load_batched_gcvf(cfg, env, env_params, key=model_key)
-        if gcvf_seeds != seeds:
-            raise ValueError(
-                "Actor-critic and GCVF seed sets do not match: "
-                f"{seeds} != {gcvf_seeds}."
-            )
-        agents_factory = hydra.utils.instantiate(cfg.alg.agent, models, _partial_=True)
-        agents = agents_factory(gcvf=gcvf)
-    else:
-        agents = hydra.utils.instantiate(cfg.alg.agent, models)
+    agents = hydra.utils.instantiate(cfg.alg.agent, models)
 
     logger.info(
         f"Loaded seeds {seeds}. Each model has {compute_num_params(models) / num_models / 1e3}k parameters."

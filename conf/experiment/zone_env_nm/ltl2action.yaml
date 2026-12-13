@@ -1,5 +1,0 @@
-# @package __global__
-
-defaults:
-  - /experiment/zone_env/ltl2action
-  - _self_

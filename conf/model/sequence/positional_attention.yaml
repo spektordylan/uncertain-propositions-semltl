@@ -1,4 +1,0 @@
-encoder: attention
-attention:
-  _target_: jaxolotl.networks.positional_attention.PositionalAttention
-  hidden_dim: 32

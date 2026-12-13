@@ -3,10 +3,10 @@ from jaxolotl.alg.curriculum.curriculum import (
     MultiRandomStage,
     RandomCurriculumStage,
 )
-from jaxolotl.alg.ltl2action.curriculum.simple_samplers import (
+from jaxolotl.alg.sem_ltl.curriculum.samplers import SimpleFGSampler, SimpleGFSampler
+from jaxolotl.alg.sem_ltl.curriculum.simple_samplers import (
     SimpleReachAvoidFormulaSampler,
 )
-from jaxolotl.alg.sem_ltl.curriculum.samplers import SimpleFGSampler, SimpleGFSampler
 from jaxolotl.environments.environment import Environment
 from jaxolotl.environments.wrappers.wrapper import EnvWrapper
 

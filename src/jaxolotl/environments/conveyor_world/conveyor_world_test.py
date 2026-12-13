@@ -10,9 +10,6 @@ from jaxolotl.alg.sem_ltl.curriculum.conveyor_world_curriculum import (
     ConveyorFormulaSampler,
     chain_formula,
 )
-from jaxolotl.alg.struct_ltl.curriculum.conveyor_world_curriculum import (
-    ConveyorSequenceSampler,
-)
 from jaxolotl.environments import registration
 from jaxolotl.environments.conveyor_world.conveyor_world import ConveyorWorld, EnvState
 
@@ -234,15 +231,3 @@ def test_samplers_split_between_finals():
     formula_sampler = ConveyorFormulaSampler(propositions=env.propositions)
     formulas = {formula_sampler.sample(rng) for _ in range(100)}
     assert formulas == {"F (a & F (b & F c))", "F (a & F (b & F d))"}
-
-    sequence_sampler = ConveyorSequenceSampler(
-        propositions=env.propositions, assignments=env.assignments()
-    )
-    chains = set()
-    for _ in range(100):
-        seq = sequence_sampler.sample(rng)
-        reach = tuple(node.name for node, _ in seq.reach_avoid_formulas)  # type: ignore
-        avoid = tuple(avoid for _, avoid in seq.reach_avoid_formulas)
-        assert avoid == (None,) * 3
-        chains.add(reach)
-    assert chains == {("a", "b", "c"), ("a", "b", "d")}

@@ -1,6 +1,6 @@
 defaults:
   - env: warehouse
-  - alg: struct_ltl
+  - alg: sem_ltl
   - experiment: ${env}/${alg}
   - hydra: simple
   - _self_

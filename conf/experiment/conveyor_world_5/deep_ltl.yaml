@@ -1,5 +1,0 @@
-# @package __global__
-
-defaults:
-  - /experiment/conveyor_world/deep_ltl
-  - _self_

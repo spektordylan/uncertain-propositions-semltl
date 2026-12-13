@@ -1,5 +1,0 @@
-# @package __global__
-
-defaults:
-  - /experiment/zone_env/genz_ltl
-  - _self_
